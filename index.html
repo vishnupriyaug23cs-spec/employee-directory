@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Employee Directory</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Employee Directory</div>
+    <div class="search-area">
+      <input id="searchInput" type="search" placeholder="Search by name, role, or department" />
+      <select id="filterRole">
+        <option value="">All roles</option>
+      </select>
+      <select id="filterDept">
+        <option value="">All departments</option>
+      </select>
+      <button id="clearFilters">Clear</button>
+    </div>
+    <div class="user-area">
+      <span id="welcomeText">Not signed in</span>
+      <button id="loginBtn">Sign in</button>
+      <button id="logoutBtn" class="hidden">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div>
+        <button id="addEmployeeBtn" class="hidden">+ Add Employee</button>
+        <button id="viewMyTeamBtn" class="hidden">My Team</button>
+        <button id="viewAllBtn" class="hidden">All Employees</button>
+      </div>
+      <div>
+        <button id="manageUsersBtn" class="hidden">Manage Users</button>
+      </div>
+    </section>
+
+    <section id="employeesList" class="grid"></section>
+  </main>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Sign in</h2>
+      <label>
+        Username
+        <input id="loginUsername" type="text" />
+      </label>
+      <label>
+        Password
+        <input id="loginPassword" type="password" />
+      </label>
+      <div class="modal-actions">
+        <button id="doLogin">Sign in</button>
+        <button id="closeLogin">Cancel</button>
+      </div>
+      <p class="hint">Sample users: admin / admin123 (admin), hr / hr123 (hr), manager / manager123 (manager), alice / alice123 (employee)</p>
+    </div>
+  </div>
+
+  <!-- Employee Form Modal (used for Add & Edit) -->
+  <div id="employeeModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="employeeModalTitle">Add Employee</h2>
+      <form id="employeeForm">
+        <input type="hidden" id="empId" />
+        <label>
+          Full name
+          <input id="empName" required />
+        </label>
+        <label>
+          Email
+          <input id="empEmail" type="email" required />
+        </label>
+        <label>
+          Role
+          <input id="empRole" required />
+        </label>
+        <label>
+          Department
+          <input id="empDept" required />
+        </label>
+        <label>
+          Manager (username)
+          <input id="empManager" placeholder="leave blank if none" />
+        </label>
+        <div class="modal-actions">
+          <button type="submit" id="saveEmpBtn">Save</button>
+          <button type="button" id="cancelEmpBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manage Users Modal (admin only) -->
+  <div id="usersModal" class="modal hidden">
+    <div class="modal-content wide">
+      <h2>Manage Users</h2>
+      <div class="users-area">
+        <table id="usersTable" class="users-table">
+          <thead>
+            <tr><th>Username</th><th>Role</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <form id="addUserForm" class="add-user-form">
+          <h3>Create user</h3>
+          <label>
+            Username
+            <input id="newUserName" required />
+          </label>
+          <label>
+            Password
+            <input id="newUserPass" type="password" required />
+          </label>
+          <label>
+            Role
+            <select id="newUserRole">
+              <option value="employee">employee</option>
+              <option value="manager">manager</option>
+              <option value="hr">hr</option>
+              <option value="admin">admin</option>
+            </select>
+          </label>
+          <button type="submit">Create</button>
+        </form>
+      </div>
+      <div class="modal-actions">
+        <button id="closeUsers">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>Employee Directory — Simple client-only demo using localStorage</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
